@@ -1,0 +1,430 @@
+        :root {
+            /* Warna latar belakang nuansa ungu yang lebih kuat */
+            --bg-color: #4c1d95;
+            /* Latar belakang kartu sekarang ungu transparan (glassmorphism) */
+            --glass-bg: rgba(46, 16, 101, 0.8);
+            --glass-border: rgba(139, 92, 246, 0.4);
+            /* Warna teks utama (putih/terang untuk kontras dengan background ungu) */
+            --text-main: #f5f3ff;
+            --text-dim: #ddd6fe;
+            /* Aksen utama menjadi Ungu (Violet) */
+            --primary-accent: #a78bfa;
+            --card-hover: rgba(139, 92, 246, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            padding-bottom: 60px;
+            /* Gradasi nuansa ungu yang lebih kaya dan bertekstur */
+            background-image: 
+                radial-gradient(circle at 20% 30%, #7c3aed 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, #5b21b6 0%, transparent 50%),
+                linear-gradient(135deg, #4c1d95 0%, #2e1065 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animasi Loading Overlay */
+        #loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2e1065;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.1s ease, visibility 0.1s ease;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid #ddd6fe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        .loader-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ddd6fe;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        #loader-wrapper.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Container Utama */
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .content-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: row; 
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* Kartu Profil */
+        .profile-card {
+            flex: 0 0 240px; 
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .img-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-accent);
+            padding: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card h1 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .profile-card p {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .link-item:hover {
+            background: var(--card-hover);
+            transform: translateY(-3px);
+            border-color: var(--primary-accent);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .nav-label-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0 10px;
+        }
+
+        .nav-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-accent);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .nav-label-line {
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, var(--glass-border), transparent);
+        }
+
+        .icon-box {
+            width: 24px;
+            margin-right: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        /* Section Video */
+        .video-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+            min-width: 0; 
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ddd6fe;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, rgba(255,255,255,0.3), transparent);
+        }
+
+        .feed-wrapper {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .feed-item {
+            flex: 1;
+            min-width: 0;
+            max-width: 260px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .feed-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .feed-header i {
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .feed-header span {
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .video-container {
+            width: 100%;
+            height: 340px; 
+            background: #000;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Responsive scaling for embeds */
+        .tiktok-embed {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            width: 100% !important;
+            transform: scale(0.85) translateY(80px);
+            transform-origin: center;
+        }
+
+        .instagram-media {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            min-width: auto !important;
+            width: 100% !important;
+            transform: scale(0.9) translateY(210px);
+            transform-origin: center;
+        }
+
+        .watch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: var(--primary-accent);
+            color: #2e1065;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .watch-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+        }
+
+        /* Tulisan Berjalan */
+        .marquee-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 12px 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            width: max-content;
+            animation: marquee-scroll 40s linear infinite; 
+        }
+
+        .marquee-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #ddd6fe;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-right: 40px; 
+        }
+
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #a78bfa;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            padding: 10px 0;
+            background: rgba(46, 16, 101, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                padding: 40px 15px 60px;
+            }
+            .main-wrapper {
+                flex-direction: column; 
+                align-items: center;
+            }
+            .feed-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .profile-card, .feed-item {
+                width: 100%;
+                max-width: 350px;
+                flex: none;
+            }
+            .video-container {
+                height: 480px;
+            }
+            footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                margin-top: 0;
+                padding: 10px 0;
+            }
+            .instagram-media {
+                transform: scale(0.9) translateY(40px);
+            }
+        }
